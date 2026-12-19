@@ -3,23 +3,23 @@ import type { ChangelogEntry } from "./types";
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
     version: "0.1.0",
-    date: "2026-12-15",
+    date: "2026-12-19",
     changes: [
       {
         type: "added",
-        text: "共通開発ガイドライン（#1）準拠のスターターテンプレートを構築",
+        text: "AWS Solutions Architect - Associate（SAA-C03）の4ドメイン全20問の演習問題と詳細解説（全体解説・各選択肢の正誤理由・試験のポイント・関連サービス）を収録",
       },
       {
         type: "added",
-        text: "要望・不具合報告フォーム（Turnstile 検証・GitHub Issue 自動起票）を追加",
+        text: "1問ずつ回答して即座に解説を確認できる演習モード、問題一覧ビュー、ドメイン・ステータス絞り込み、キーボードショートカットを実装",
       },
       {
         type: "added",
-        text: "更新履歴（Changelog）モーダル・バージョン表示フッターを追加",
+        text: "回答履歴・正答率・テーマ設定の localStorage 永続化（ログイン不要・サーバー保存なし）を実装",
       },
       {
         type: "added",
-        text: "無料枠ガードレール（キルスイッチ・レートリミット・入力サイズ制限）を追加",
+        text: "共通機能（Turnstile 付き要望・不具合報告フォーム、更新履歴モーダル、無料枠ガードレール）を整備",
       },
     ],
   },

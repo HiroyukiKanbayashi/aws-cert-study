@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "cloudflare-app-template",
+  "name": "aws-cert-study",
   "main": "./src/worker/index.ts",
   "compatibility_date": "2026-12-15",
   "observability": {
@@ -14,12 +14,12 @@
     "run_worker_first": ["/api/*"]
   },
   "vars": {
-    "APP_NAME": "Cloudflare App Template",
+    "APP_NAME": "AWS Cert Study",
     "APP_VERSION": "0.1.0",
     "MAINTENANCE_MODE": "false",
     "FEEDBACK_ENABLED": "true",
-    "GITHUB_OWNER": "",
-    "GITHUB_REPO": "",
+    "GITHUB_OWNER": "HiroyukiKanbayashi",
+    "GITHUB_REPO": "aws-cert-study",
     "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
     "TURNSTILE_HOSTNAMES": "localhost,127.0.0.1"
   }

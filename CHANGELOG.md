@@ -1,11 +1,9 @@
 # Changelog
 
-すべての重要な変更はこのファイルおよび `src/shared/changelog.ts` に記録されます。
+## [0.1.0] - 2026-12-19
 
-## [0.1.0] - 2026-12-15
 ### Added
-- 共通開発ガイドライン（`HiroyukiKanbayashi/New_Ideas#1`）を継承したスターターテンプレートを初期構築
-- Cloudflare Workers + Hono + Vite / React の最小フルスタック構成
-- 要望・フィードバック機能（Cloudflare Turnstile 検証・レートリミット・GitHub Issue 自動起票 API）
-- 更新履歴（Changelog）モーダルおよびバージョン表示フッター
-- キルスイッチ（`MAINTENANCE_MODE` / `FEEDBACK_ENABLED`）および AI 向けルールファイル（`AGENTS.md`）
+- AWS Solutions Architect - Associate（SAA-C03）の4ドメイン全20問の演習問題と詳細解説（全体解説・各選択肢の正誤理由・試験のポイント・関連AWSサービス）を収録
+- 1問ずつ回答して即座に解説を確認できる演習モード、問題一覧ビュー、ドメイン・ステータス絞り込み（すべて／未回答／不正解）、キーボードショートカットを実装
+- 回答履歴・正答率・ライト／ダークテーマ設定の `localStorage` 永続化（ログイン不要・サーバー保存なし）を実装
+- 共通開発ガイドライン（`HiroyukiKanbayashi/New_Ideas#1`）準拠の共通機能（Turnstile 付き要望・不具合報告フォーム、更新履歴モーダル、キルスイッチ・レートリミット）を整備
