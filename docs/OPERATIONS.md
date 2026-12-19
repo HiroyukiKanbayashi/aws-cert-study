@@ -5,7 +5,7 @@
 ## 1. 環境情報
 - **リポジトリ**: `HiroyukiKanbayashi/aws-cert-study`
 - **Worker 名**: `aws-cert-study`（`wrangler.jsonc` の `name`）
-- **本番 URL**: （Cloudflare Workers デプロイ後に記録）
+- **本番 URL**: https://aws-cert-study.nc-portal-jp.workers.dev
 - **サーバー側 DB**: なし（`localStorage` のみ）
 
 ## 2. ローカル開発・検証手順
