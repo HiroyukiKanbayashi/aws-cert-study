@@ -2,6 +2,16 @@ import type { ChangelogEntry } from "./types";
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    version: "0.1.1",
+    date: "2026-12-19",
+    changes: [
+      {
+        type: "added",
+        text: "Linear 風ミニマルデザインに合わせた SVG Favicon（/favicon.svg）を設定",
+      },
+    ],
+  },
+  {
     version: "0.1.0",
     date: "2026-12-19",
     changes: [

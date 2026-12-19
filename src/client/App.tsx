@@ -34,7 +34,7 @@ import {
 
 const DEFAULT_CONFIG: AppConfigResponse = {
   appName: "AWS Cert Study",
-  appVersion: "0.1.0",
+  appVersion: "0.1.1",
   maintenanceMode: false,
   feedbackEnabled: true,
   turnstileSiteKey: "",

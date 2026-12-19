@@ -15,7 +15,7 @@
   },
   "vars": {
     "APP_NAME": "AWS Cert Study",
-    "APP_VERSION": "0.1.0",
+    "APP_VERSION": "0.1.1",
     "MAINTENANCE_MODE": "false",
     "FEEDBACK_ENABLED": "true",
     "GITHUB_OWNER": "HiroyukiKanbayashi",

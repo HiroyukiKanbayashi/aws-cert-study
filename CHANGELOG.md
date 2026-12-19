@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.1] - 2026-12-19
+
+### Added
+- Linear 風ミニマルデザインに合わせた SVG Favicon（`/favicon.svg`）を設定
+
 ## [0.1.0] - 2026-12-19
 
 ### Added

@@ -22,5 +22,6 @@
   - 回答履歴とライト／ダークモード設定は `localStorage` に自動保存（ログイン不要）
 
 ## 2. 共通機能（`New_Ideas#1` 準拠）
+- **Favicon**: Linear 風ミニマルデザイン（レイヤーアーキテクチャモチーフ）の SVG Favicon（`public/favicon.svg`）を設定
 - **要望・不具合報告フォーム**: サイドバー下部の「要望・不具合を送る」から起動。Turnstile 検証＋GitHub Issue 自動起票（`HiroyukiKanbayashi/aws-cert-study`）
-- **更新履歴（Changelog）・バージョン表示**: サイドバー下部の `v0.1.0 更新履歴` からモーダル表示。リリースごとに `src/shared/changelog.ts` と `CHANGELOG.md` を更新
+- **更新履歴（Changelog）・バージョン表示**: サイドバー下部の `v0.1.1 更新履歴` からモーダル表示。リリースごとに `src/shared/changelog.ts` と `CHANGELOG.md` を更新
