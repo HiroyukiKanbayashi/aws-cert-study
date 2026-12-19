@@ -1,0 +1,9 @@
+# Local development secrets (copy this file to .dev.vars; NEVER commit .dev.vars)
+
+# Cloudflare Turnstile secret key
+# For local development, Cloudflare provides an always-pass test secret key:
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+
+# GitHub Fine-grained PAT (Issues: Read and write on target repo only)
+# Leave empty in local dev to dry-run feedback without creating real GitHub issues
+GITHUB_TOKEN=
