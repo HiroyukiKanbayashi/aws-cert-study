@@ -24,6 +24,11 @@
 - **クレカ必須サービスの原則禁止**: Cloudflare R2 等、クレジットカード登録が必須なサービスは原則採用しない（必要な場合はユーザーの明示承認を得て例外記録を残す）。
 - **KV 書き込み節約**: KV の無料枠書き込み上限（1,000回/日）を意識し、高頻度書き込み（毎リクエストのカウント等）に KV を使わない。
 - **キャッシュ・ローカル優先**: サーバー保存が不要なデータは `localStorage` / `IndexedDB` を優先し、静的アセットには適切なキャッシュを設定する。
+- **D1 読み取り行数（`rows_read`）保護（必須）**:
+  - D1 無料枠（500万行読み取り/日）の急激な枯渇を防ぐため、**公開読み取り系 GET API には必ず `withEdgeCache()`（Workers Cache API `caches.default` + `Cache-Control: public, max-age=60, s-maxage=300`）を適用**し、再アクセス・ボット巡回時の D1 読み取りを 0 行にする（※認証必須・ユーザー固有 API はキャッシュしない）。
+  - 一覧・件数・最新日時・ファセット等の集計値を毎リクエスト `LEFT JOIN` や `SELECT COUNT(*)` で全件スキャンしてはならない。事前集計カラムや単一行サマリーテーブル（`site_stats` 等）にマテリアライズし、書き込み／バッチ完了時のみ更新する。
+  - SQLite クエリプランナが `GROUP BY` のために大きな中間テーブルをフルスキャンするのを防ぐため、`EXPLAIN QUERY PLAN` を確認し、必要に応じて `CROSS JOIN` でカバリングインデックス駆動の結合順序を固定する。
+  - すべての D1 読み取り API で `checkRowsReadBudget(endpoint, rowsRead)`（1リクエスト 2,000 行上限警告）を呼び出し、デプロイ前に `npm run check:guardrails` を必ず実行する。
 - **悪用・スパム対策**: フォーム送信や書き込み系 API には **Cloudflare Turnstile**（`siteverify` の `success` / `action` / `hostname` 検証）＋レートリミット＋入力サイズ制限を必須とする。
 - **キルスイッチ**: `MAINTENANCE_MODE` および `FEEDBACK_ENABLED` の環境変数で、書き込み系・外部連携を即停止できる状態を維持する。
 - **シークレット管理**: `TURNSTILE_SECRET`、`GITHUB_TOKEN` 等の秘密情報は絶対に Git にコミットしない（ローカルは `.dev.vars`、本番は `wrangler secret put`）。

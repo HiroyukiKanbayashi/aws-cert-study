@@ -8,8 +8,9 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
+    "check:guardrails": "node scripts/check-free-tier-guardrails.mjs",
     "cf-typegen": "wrangler types",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run check:guardrails && npm run build && wrangler deploy"
   },
   "dependencies": {
     "hono": "^4.7.0",

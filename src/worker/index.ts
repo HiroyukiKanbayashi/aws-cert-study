@@ -8,6 +8,7 @@ import type {
 import { verifyTurnstileToken } from "./lib/turnstile";
 import { checkRateLimit } from "./lib/rateLimit";
 import { createGitHubFeedbackIssue } from "./lib/github";
+import { FREE_TIER_BUDGET, withEdgeCache } from "./lib/freeTierGuardrails";
 
 export interface WorkerEnv extends Env {
   TURNSTILE_SECRET?: string;
@@ -47,17 +48,17 @@ app.get("/api/health", (c) => {
   });
 });
 
-app.get("/api/config", (c) => {
-  const maintenanceMode = isFlagEnabled(c.env.MAINTENANCE_MODE);
-  const payload: AppConfigResponse = {
-    appName: c.env.APP_NAME,
-    appVersion: c.env.APP_VERSION,
-    maintenanceMode,
-    feedbackEnabled: !maintenanceMode && isFlagEnabled(c.env.FEEDBACK_ENABLED),
-    turnstileSiteKey: c.env.TURNSTILE_SITE_KEY,
-  };
-  return c.json(payload, 200, {
-    "Cache-Control": "public, max-age=60",
+app.get("/api/config", async (c) => {
+  return withEdgeCache(c, FREE_TIER_BUDGET.PUBLIC_API_EDGE_CACHE_SECONDS, async () => {
+    const maintenanceMode = isFlagEnabled(c.env.MAINTENANCE_MODE);
+    const payload: AppConfigResponse = {
+      appName: c.env.APP_NAME,
+      appVersion: c.env.APP_VERSION,
+      maintenanceMode,
+      feedbackEnabled: !maintenanceMode && isFlagEnabled(c.env.FEEDBACK_ENABLED),
+      turnstileSiteKey: c.env.TURNSTILE_SITE_KEY,
+    };
+    return c.json(payload);
   });
 });
 
